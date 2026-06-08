@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance | Register</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Elegance</div>
+        <nav><a href="index.html">Back to Home</a></nav>
+    </header>
+
+    <main class="auth-container">
+        <h2>Create an Account</h2>
+        <form action="login.html" onsubmit="return validateAuth(event, 'register')">
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email Address" required>
+            <input type="password" id="regPass" placeholder="Password (Min 6 chars)" required>
+            <p id="regError" class="error-msg"></p>
+            <button type="submit" class="btn">Register</button>
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+        </form>
+    </main>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

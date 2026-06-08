@@ -1,0 +1,317 @@
+/* =========================================
+   1. GLOBAL RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEXBOX: Make the body a flex column so the footer always stays at the bottom */
+body {
+    background-color: #fdfaf6;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION
+   ========================================= */
+/* FLEXBOX: Spread the logo and navigation items across the header */
+header {
+    background-color: #fff;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #b56576; /* Elegance brand color */
+}
+
+/* FLEXBOX: Align the navigation links in a row */
+nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+nav a, nav button {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover, nav button:hover {
+    background-color: #f0e6e8;
+    border-radius: 4px;
+}
+
+/* =========================================
+   3. MAIN CONTENT 
+   ========================================= */
+main {
+    flex: 1; /* Pushes the footer down */
+    padding: 40px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #b56576;
+}
+
+/* Category Filters */
+.category-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows buttons to wrap to the next line if the screen is small */
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.category-btn {
+    width: auto;
+    background-color: #eee;
+    color: #333;
+    padding: 8px 16px;
+}
+
+.category-btn:hover, .category-btn.active {
+    background-color: #b56576;
+    color: #fff;
+}
+/********************/
+/* =========================================
+   HOME PAGE SERVICE CARDS
+   ========================================= */
+.service-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Allows them to stack on mobile */
+    margin-top: 30px;
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 300px; /* Fixed width so they all match */
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Creates a nice lift effect when hovered */
+}
+
+.card h3 {
+    color: #b56576;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin: 15px 0;
+    line-height: 1.5;
+    color: #555;
+}
+/* =========================================
+   4. PRODUCT CARDS (FLEXBOX LAYOUT)
+   ========================================= */
+/* FLEXBOX: Wrap the products automatically so they fit the screen */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* FLEXBOX: Control the size of each individual card */
+.product-card {
+    flex: 1 1 250px; /* Grow to fill space, shrink if needed, start at 250px wide */
+    max-width: 280px; /* Prevents cards from getting too stretched out */
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #333;
+}
+
+/* =========================================
+   5. BUTTONS, FORMS, & MODALS
+   ========================================= */
+.btn {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #b56576;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.inline-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.error-msg {
+    color: red;
+    font-size: 14px;
+    display: none;
+}
+
+footer {
+    background-color: #fff;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+
+/* =========================================
+   6. CSS MEDIA QUERIES (MOBILE RESPONSIVENESS)
+   ========================================= */
+
+/* Tablets and smaller screens (Max width 768px) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* Stack logo and navigation vertically */
+        padding: 15px;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap; /* Allow navigation links to wrap to a new line */
+        justify-content: center;
+    }
+
+    main {
+        padding: 20px; /* Reduce padding on smaller screens */
+    }
+}
+    /* Category Filters */
+/* =========================================
+   BULLETPROOF CATEGORY BUTTONS
+   ========================================= */
+.category-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    /* This ensures they stay on one line on big screens, but can still adapt on phones */
+    flex-wrap: wrap; 
+}
+
+/* The !important tag forces the browser to prioritize these styles */
+button.category-btn {
+    width: auto !important;
+    background-color: #eee !important;
+    color: #333 !important;
+    padding: 8px 16px !important;
+    margin: 0 !important;
+    border-radius: 4px !important;
+    border: none !important;
+    font-size: 15px !important;
+    cursor: pointer !important;
+}
+
+button.category-btn:hover, 
+button.category-btn.active {
+    background-color: #b56576 !important; /* The elegance rose color */
+    color: #fff !important;
+}
+
+/* Very small mobile phones (Max width 480px) */
+@media (max-width: 480px) {
+    .product-card {
+        flex: 1 1 100%; /* Make product cards take up the full width of the screen */
+        max-width: 100%;
+    }
+
+    .inline-inputs {
+        flex-direction: column; /* Stack the MM/YY and CVV inputs in the payment form */
+        gap: 0;
+    }
+}

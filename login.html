@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance | Login</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Elegance</div>
+        <nav><a href="index.html">Back to Home</a></nav>
+    </header>
+
+    <main class="auth-container">
+        <h2>Account Login</h2>
+        <form action="index.html" onsubmit="return validateAuth(event, 'login')">
+            <input type="email" id="loginEmail" placeholder="Email Address" required>
+            <input type="password" id="loginPass" placeholder="Password" required>
+            <p id="loginError" class="error-msg"></p>
+            <button type="submit" class="btn">Login</button>
+            <p>Don't have an account? <a href="register.html">Register here</a></p>
+        </form>
+    </main>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

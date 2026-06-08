@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance | Home</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Elegance</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <button onclick="openModal('cartModal')">Cart (<span id="cartCount">0</span>)</button>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Welcome to Elegance</h1>
+        <div class="service-cards">
+            <div class="card" onclick="window.location.href='products.html'">
+                <h3>Our Collection</h3>
+                <p>Browse our exclusive catalog of women's clothing.</p>
+                <button class="btn">Shop Now</button>
+            </div>
+            
+            <div class="card" onclick="window.location.href='about.html'">
+                <h3>About Us</h3>
+                <p>Learn more about our designer and our story.</p>
+                <button class="btn">Read More</button>
+            </div>
+
+            <div class="card">
+                <h3>Vision & Mission</h3>
+                <p><strong>Vision:</strong> To be the leading brand empowering women through elegant, culturally rich fashion.<br><br>
+                <strong>Mission:</strong> To deliver high-quality, modest, and modern Arabic designs that blend tradition with contemporary style.</p>
+            </div>
+        </div>
+    </main>
+    <!-- The cart and Payment modal section -->
+     <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cartItems"></div>
+            <h3 class="total-price">Total: $<span id="cartTotal">0.00</span></h3>
+            <button class="btn checkout-btn" onclick="openPayment()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            <h2>Secure Payment</h2>
+            <form action="success.html" onsubmit="return validatePayment(event)">
+                <input type="text" id="cardName" placeholder="Name on Card" required>
+                <input type="text" id="cardNumber" placeholder="16-Digit Card Number" required>
+                <div class="inline-inputs">
+                    <input type="text" id="cardExp" placeholder="MM/YY" required>
+                    <input type="text" id="cardCvv" placeholder="CVV" required>
+                </div>
+                <p id="paymentError" class="error-msg"></p>
+                <button type="submit" class="btn pay-btn">Confirm Payment</button>
+            </form>
+        </div>
+    </div>
+    <!-- End of cart and payment modals -->
+    <footer>
+        <p>&copy; 2026 Elegance by Ansam Gameel.</p>
+    </footer>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
